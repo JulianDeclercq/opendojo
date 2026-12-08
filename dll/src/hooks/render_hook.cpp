@@ -26,6 +26,7 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg
 #include "MinHook.h"
 
 #include "autosave.hpp"
+#include "control.hpp"
 #include "config.hpp"
 #include "hooks/player_hook.hpp"
 #include "log.hpp"
@@ -1031,6 +1032,7 @@ HRESULT STDMETHODCALLTYPE hook_present(IDXGISwapChain* self, UINT sync_interval,
         // save during the brief exit-grace window; it early-returns
         // after grace and does ~one cheap subsystem lookup per frame.
         opendojo::autosave::tick();
+        opendojo::control::tick();
         return g_present_orig(self, sync_interval, flags);
     }
 
@@ -1041,6 +1043,7 @@ HRESULT STDMETHODCALLTYPE hook_present(IDXGISwapChain* self, UINT sync_interval,
     // menu is visible. See the XInput section comment for the full
     // rationale.
     opendojo::autosave::tick();
+    opendojo::control::tick();
     // Rename the practice-menu "CPU Opponent Action N" rows in place. Cheap
     // after the first capture (event-driven re-apply via a SetTextID patch).
     opendojo::practice_rename::tick();

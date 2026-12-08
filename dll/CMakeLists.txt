@@ -125,6 +125,7 @@ add_library(opendojo SHARED
     src/main.cpp
     src/autosave.cpp
     src/commands.cpp
+    src/control.cpp
     src/config.cpp
     src/drill.cpp
     src/log.cpp
